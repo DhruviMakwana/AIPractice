@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Testing / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.coverage.*
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# RAG / Vector Database
+faiss_index/
+vector_store/
+*.index
+*.pkl
+
+# Model / Hugging Face cache
+.cache/
+huggingface/
+models/
+*.safetensors
+*.bin
+
+# Data
+data/raw/
+data/processed/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Build / Distribution
+build/
+dist/
+*.egg-info/
+
+# Secrets
+*.pem
+*.key
