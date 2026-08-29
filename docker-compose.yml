@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: developer-knowledge-rag:latest
+    container_name: rag-app
+    # Enables interactive TTY terminal mode for python main.py input prompt
+    stdin_open: true
+    tty: true
+    volumes:
+      # Optional: mount local documents directory for live doc updates without rebuilding image
+      - ./data/documents:/app/data/documents
+    environment:
+      - PYTHONUNBUFFERED=1

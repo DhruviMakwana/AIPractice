@@ -56,7 +56,7 @@ A lightweight, local **Retrieval-Augmented Generation (RAG)** system designed to
              ▼
   ┌──────────────────────┐
   │ Answer + Citations   │
-  └──────────────────────┘
+  └──────────┬───────────┘
 ```
 
 ### Key Components
@@ -106,6 +106,9 @@ developer-knowledge-rag/
 ├── tests/
 │   ├── __init__.py
 │   └── test_retrieval.py   # Test script for vector retrieval evaluation
+├── Dockerfile              # Container image build configuration
+├── .dockerignore           # Specifies files ignored during docker build
+├── docker-compose.yml      # Multi-container / simplified execution setup
 ├── main.py                 # Interactive CLI entry point
 ├── requirements.txt        # Python package dependencies
 └── README.md               # Project documentation
@@ -113,20 +116,60 @@ developer-knowledge-rag/
 
 ---
 
-## 🛠️ Requirements & Installation
+## 🐳 Docker Guide (Practice & Usage)
+
+Using Docker isolates the python environment, ML dependencies (`torch`, `transformers`, `faiss`), and model caches inside a reproducible container environment.
+
+### Option 1: Using Docker CLI (Step-by-Step Practice)
+
+1. **Build the Docker Image**:
+   ```bash
+   docker build -t developer-knowledge-rag .
+   ```
+
+2. **Run the Interactive App**:
+   > **Note**: The `-it` flag allocates an interactive TTY terminal session required for `input()` prompts in `main.py`.
+   ```bash
+   docker run -it --rm --name rag-app developer-knowledge-rag
+   ```
+
+3. **Practice Docker Volume Mounting** (Live edit local docs without rebuilding):
+   ```bash
+   docker run -it --rm \
+     -v $(pwd)/data/documents:/app/data/documents \
+     developer-knowledge-rag
+   ```
+
+4. **Practice Shell Access inside Container**:
+   Explore the containerized filesystem:
+   ```bash
+   docker run -it --rm developer-knowledge-rag /bin/bash
+   ```
+
+---
+
+### Option 2: Using Docker Compose (Simplified)
+
+1. **Build and Start Container Interactively**:
+   ```bash
+   docker compose run --rm app
+   ```
+
+2. **Stop & Cleanup Compose Resources**:
+   ```bash
+   docker compose down
+   ```
+
+---
+
+## 🛠️ Local Setup (Without Docker)
 
 ### Prerequisites
 - **Python 3.8+**
-- Recommended: Dedicated GPU for faster LLM inference (CPU execution is fully supported).
 
-### Setup Instructions
+### Instructions
 
-1. **Clone or open the repository**:
-   ```bash
-   cd developer-knowledge-rag
-   ```
-
-2. **Create and activate a virtual environment**:
+1. **Create and activate virtual environment**:
    - **Windows (PowerShell)**:
      ```powershell
      python -m venv venv
@@ -138,24 +181,21 @@ developer-knowledge-rag/
      source venv/bin/activate
      ```
 
-3. **Install dependencies**:
+2. **Install dependencies**:
    ```bash
    pip install -r requirements.txt
+   ```
+
+3. **Run CLI application**:
+   ```bash
+   python main.py
    ```
 
 ---
 
 ## 🚀 How to Run & Use
 
-### 1. Run the Interactive CLI Assistant
-
-Execute `main.py` to start the interactive query loop:
-
-```bash
-python main.py
-```
-
-#### Example Session:
+### Example Interactive Session:
 ```text
 Building knowledge base...
 Loading embedding model...
@@ -174,10 +214,7 @@ Sources:
 - docker.md (score=0.105)
 ```
 
-### 2. Test Document Retrieval
-
-To test vector retrieval independently without launching the LLM:
-
+### Test Vector Retrieval:
 ```bash
 python -m tests.test_retrieval
 ```
@@ -186,11 +223,9 @@ python -m tests.test_retrieval
 
 ## 🔧 Customization & Expansion
 
-- **Add Custom Documents**: Simply drop any new `.md` files into the `data/documents/` directory. They will be loaded automatically on the next run.
-- **Adjust Chunking Parameters**: Edit `chunk_size` or `overlap` in [`src/chunker.py`](file:///c:/ai-practical/developer-knowledge-rag/src/chunker.py).
-- **Change Models**:
-  - Embedding Model: Change `MODEL_NAME` in [`src/embeddings.py`](file:///c:/ai-practical/developer-knowledge-rag/src/embeddings.py) (e.g. `all-mpnet-base-v2`).
-  - Language Model: Change `model` in [`src/llm.py`](file:///c:/ai-practical/developer-knowledge-rag/src/llm.py) (e.g. `Qwen/Qwen2.5-1.5B-Instruct` or `meta-llama/Llama-3.2-1B-Instruct`).
+- **Add Custom Documents**: Drop `.md` files into `data/documents/`.
+- **Adjust Chunking**: Edit [`src/chunker.py`](file:///c:/ai-practical/developer-knowledge-rag/src/chunker.py).
+- **Change Models**: Edit [`src/embeddings.py`](file:///c:/ai-practical/developer-knowledge-rag/src/embeddings.py) or [`src/llm.py`](file:///c:/ai-practical/developer-knowledge-rag/src/llm.py).
 
 ---
 
@@ -198,6 +233,7 @@ python -m tests.test_retrieval
 
 | Component | Library / Model | Description |
 | :--- | :--- | :--- |
+| **Containerization** | [`Docker`](https://www.docker.com/) / [`Docker Compose`](https://docs.docker.com/compose/) | Container environment & orchestration |
 | **Embeddings** | [`sentence-transformers`](https://sbert.net/) (`all-MiniLM-L6-v2`) | Converts text chunks to dense vectors |
 | **Vector Database** | [`faiss-cpu`](https://github.com/facebookresearch/faiss) | Fast vector similarity search index |
 | **Language Model** | [`transformers`](https://huggingface.co/docs/transformers) (`Qwen/Qwen2.5-0.5B-Instruct`) | Local text generation |
