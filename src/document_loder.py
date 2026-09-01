@@ -5,6 +5,9 @@ DOCUMENTS_PATH = Path("data/documents")
 
 
 def load_documents():
+    """
+    :return:
+    """
     documents = []
 
     for file_path in DOCUMENTS_PATH.glob("*.md"):
