@@ -11,6 +11,12 @@ class EmbeddingModel:
         self.model = SentenceTransformer(MODEL_NAME)
 
     def encode(self, texts):
+        """
+        Text embedding.
+        Returns numpy array of shape (len(texts), 384).
+        :param texts:
+        :return:
+        """
         return self.model.encode(
             texts,
             convert_to_numpy=True,
@@ -19,6 +25,9 @@ class EmbeddingModel:
 
 
 if __name__ == "__main__":
+    """
+    Example usage of EmbeddingModel
+    """
     embedding_model = EmbeddingModel()
 
     texts = [

@@ -4,6 +4,9 @@ from src.vector_store import VectorStore
 
 class Retriever:
     def __init__(self, chunks):
+        """
+        :param chunks:
+        """
         self.embedding_model = EmbeddingModel()
 
         texts = [chunk["text"] for chunk in chunks]
@@ -20,6 +23,11 @@ class Retriever:
         )
 
     def search(self, query, top_k=3):
+        """
+        :param query:
+        :param top_k:
+        :return:
+        """
         query_embedding = self.embedding_model.encode(
             [query]
         )[0]

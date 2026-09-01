@@ -5,6 +5,10 @@ from src.rag import RAG
 
 
 def build_chunks():
+    """
+    Text chunking and loading into memory.
+    :return:
+    """
     documents = load_documents()
 
     chunks = []
@@ -26,10 +30,11 @@ def build_chunks():
 def main():
     print("Building knowledge base...\n")
 
+    # Build text chunks from documents
     chunks = build_chunks()
 
     print(f"Created {len(chunks)} chunks\n")
-
+    # Initialize RAG
     rag = RAG(chunks)
 
     while True:
@@ -37,7 +42,7 @@ def main():
 
         if question.lower() == "exit":
             break
-
+        # Get answer from RAG
         result = rag.answer(question)
 
         print("\nAnswer:")

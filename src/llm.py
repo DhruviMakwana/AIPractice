@@ -2,6 +2,17 @@ from transformers import pipeline
 
 
 class LocalLLM:
+    """
+    Local LLM for text generation.
+
+    :param generator:
+    :type generator:
+
+    :return:
+    :rtype:
+
+    :raises:
+    """
     def __init__(self):
         print("Loading language model...")
 
